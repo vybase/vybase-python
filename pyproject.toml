@@ -16,3 +16,8 @@ test = ["pytest>=8"]
 
 [tool.hatch.build.targets.wheel]
 packages = ["vybase"]
+
+[project.urls]
+Homepage = "https://vybase.in"
+Documentation = "https://docs.vybase.in/"
+Repository = "https://github.com/vybase/vybase-python"

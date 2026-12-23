@@ -95,7 +95,8 @@ class Vybase:
                 access_token,
                 key.key,
                 algorithms=["ES256"],
-                issuer=self.url,
+                # The API hostname changed independently of the registered OIDC issuer.
+                issuer="https://auth.zyvraone.site" if self.url in ("https://api.vybase.in", "https://auth.vybase.in") else self.url,
                 audience=self.project_id,
                 options={"verify_aud": self.project_id is not None, "require": ["exp", "sub", "aud"]},
             )

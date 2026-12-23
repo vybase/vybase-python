@@ -2,7 +2,7 @@
 
     from vybase import Vybase
 
-    zyv = Vybase("https://auth.zyvraone.site", secret_key=os.environ["VYBASE_SECRET_KEY"])
+    zyv = Vybase("https://api.vybase.in", secret_key=os.environ["VYBASE_SECRET_KEY"])
     claims = zyv.verify_token(access_token)
     users = zyv.admin.list_users(q="gmail.com")
 """

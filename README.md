@@ -1,19 +1,23 @@
-<p align="center"><img src="https://raw.githubusercontent.com/vybase/vybase-python/main/.github/banner.png" alt="Vybase" width="100%"></p>
+<p align="center">
+  <a href="https://vybase.in/"><img src="https://raw.githubusercontent.com/vybase/.github/main/vybase-icon.png" width="80" height="80" alt="Vybase"></a>
+</p>
+<p align="center">
+  <a href="https://vybase.in/">Website</a> · <a href="https://docs.vybase.in/">Documentation</a> · <a href="https://console.vybase.in/">Console</a> · <a href="https://status.vybase.in/">Status</a>
+</p>
 
-# vybase (Python)
+# Vybase for Python
 
-Server-side SDK for Vybase Auth: verify your users' access tokens in your API, manage users with the
-secret key, and call the auth endpoints.
+Verify access tokens and manage users from your backend. Keep secret keys on the server.
 
 ```bash
-pip install "vybase @ git+https://github.com/FZHAMZAALI/project-.git#subdirectory=packages/sdk-python"
+pip install "vybase @ git+https://github.com/vybase/vybase-python.git"
 ```
 
 ```python
 import os
 from vybase import Vybase, VybaseError
 
-zyv = Vybase("https://auth.zyvraone.site", secret_key=os.environ["VYBASE_SECRET_KEY"], project_id="prj_…")
+zyv = Vybase("https://api.vybase.in", secret_key=os.environ["VYBASE_SECRET_KEY"], project_id="prj_…")
 
 # In a FastAPI / Flask route:
 claims = zyv.verify_token(request.headers["authorization"].removeprefix("Bearer "))
@@ -28,9 +32,4 @@ Tokens are verified offline against the cached JWKS (ES256); pass `project_id` s
 
 Tests: `VYBASE_TEST_URL=http://localhost:8787 VYBASE_TEST_ADMIN=dev pytest`.
 
----
-
-**Vybase** is the backend for apps built with AI: auth, hosting, database and email in one platform.
-Console: https://console.zyvraone.site · Docs for AI tools: https://auth.zyvraone.site/llms.txt · Built in India by [Zyvraon](https://api.zyvraone.site).
-
-License: MIT
+[Documentation](https://docs.vybase.in/) · [AI reference](https://vybase.in/llms.txt) · [MIT license](LICENSE)
